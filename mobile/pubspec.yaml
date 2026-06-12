@@ -1,0 +1,65 @@
+name: chatbot_academy
+description: "ChatBot Academy - Learn to build chatbots. Modern glassmorphism learning app."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State management
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  # Navigation
+  go_router: ^14.2.7
+
+  # Dependency injection
+  get_it: ^7.7.0
+
+  # Network
+  dio: ^5.7.0
+  connectivity_plus: ^6.0.5
+
+  # Local storage
+  shared_preferences: ^2.3.2
+  flutter_secure_storage: ^9.2.2
+
+  # Functional error handling
+  dartz: ^0.10.1
+
+  # UI, fonts & animation
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10+1
+  lottie: ^3.1.2
+  shimmer: ^3.0.0
+  cached_network_image: ^3.4.1
+  flutter_animate: ^4.5.0
+  smooth_page_indicator: ^1.2.0
+
+  # Video — web-safe YouTube player (iframe under the hood)
+  youtube_player_iframe: ^5.2.0
+
+  # Formatting
+  intl: ^0.19.0
+
+  # Social / sharing
+  url_launcher: ^6.3.0
+  share_plus: ^10.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  bloc_test: ^9.1.7
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/lottie/
+    - assets/images/

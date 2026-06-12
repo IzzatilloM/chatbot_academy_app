@@ -1,0 +1,34 @@
+# Render.com Blueprint — one-click deploy of the API + a free PostgreSQL DB.
+# In Render: New → Blueprint → point at this repo. Set DJANGO env to production.
+services:
+  - type: web
+    name: chatbot-academy-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    # "bash build.sh" (not "./build.sh") so the deploy works even when the repo
+    # is pushed from Windows, where the executable bit is not set in git.
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      - key: PYTHON_VERSION
+        value: "3.13.4"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        # Render injects the external hostname; ".onrender.com" covers it.
+        value: ".onrender.com"
+      - key: CORS_ALLOW_ALL_ORIGINS
+        value: "true"
+      - key: SECURE_SSL_REDIRECT
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chatbot-academy-db
+          property: connectionString
+
+databases:
+  - name: chatbot-academy-db
+    plan: free

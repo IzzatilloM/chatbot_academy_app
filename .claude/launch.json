@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "flutter-web",
+      "cwd": "mobile",
+      "runtimeExecutable": "flutter",
+      "runtimeArgs": ["run", "-d", "web-server", "--web-port", "5180", "--web-hostname", "127.0.0.1"],
+      "port": 5180
+    }
+  ]
+}
